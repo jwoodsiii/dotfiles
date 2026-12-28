@@ -20,7 +20,9 @@ To undo it, delete the `source ~/dotfiles/blade/...` line from `~/.zshrc` and `~
 
 - `t` joins the `main` tmux session or starts it. It keeps running if SSH drops, but not through a reboot.
 - From the Air, `ssh -t m1admin@m1-blade.local tmux new -A -s main` does the same in one step.
-- Ctrl-Space controls tmux on the Air, Ctrl-B controls tmux on the blade.
+- Ctrl-Space controls tmux on the Air, Ctrl-B controls tmux on the blade. After the prefix, the shortcuts are the same, except that D leaves the session on a blade. To clear the screen, use Ctrl-B then Ctrl-K.
+- Shortcuts without a prefix (the Cmd and Alt keys, Ctrl-X, Ctrl-Shift-arrows) go to the Air's tmux if you connect from inside it. From a plain Ghostty tab they reach the blade.
+- After `bladesync`, press Ctrl-B then Shift-R to load tmux changes into a running session.
 - `something | c` copies to the clipboard of the Mac you're sitting at.
 - If you run tmux on the Air too, add `set -s set-clipboard on` to `config/tmux/base.conf`, or it blocks that copy (and yanks from tmux and Neovim on the blade).
 
@@ -33,7 +35,8 @@ To undo it, delete the `source ~/dotfiles/blade/...` line from `~/.zshrc` and `~
 | PATH set in `.zshenv` as well as `.zshrc` | `ssh m1-blade 'tmux ls'` reads only `.zshenv` | It runs for scripts too, so it only sets PATH |
 | Fall back to `xterm-256color` | Fixes Backspace on any blade without a setup step on the Air | Loses a few Ghostty extras; copying Ghostty's terminfo over keeps them |
 | `bindkey -e` | zsh switches to vi keys when `$EDITOR` contains "vi" | None if you don't use vi keys in the shell |
-| tmux with your colors but no plugins or scripts | The port watcher runs `lsof` about every 0.6 s while you're attached, and the plugin manager downloads code on first start | No agent or port indicators, and sessions aren't restored after a reboot |
+| tmux with the Air's shortcuts and look, but no plugins or background scripts | The port watcher runs `lsof` about every 0.6 s while you're attached, and the plugin manager downloads code on first start | No agent or port indicators, and sessions aren't restored after a reboot. The bar layout is copied from `base.conf`, so a layout change there doesn't reach blades by itself; shortcuts and colors do |
+| Hostname in the tmux bar | Tells the two bars apart when you connect from inside tmux on the Air | A little less room for window tabs |
 | Neovim with your options and colors, no plugins | The full config downloads language servers that need Go and Node | No completion, Telescope or LSP. For real coding, edit from the Air |
 | `brew bundle --no-upgrade` | Re-running setup can't change versions under a running service | Run `brew upgrade` yourself now and then |
 
