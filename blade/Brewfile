@@ -1,0 +1,12 @@
+# Tools you'd use inside an SSH session. No desktop apps, databases, language
+# toolchains, or anything that needs a sign-in.
+brew "eza"                      # ls with colors and icons
+brew "fzf"                      # Ctrl-R history search, Ctrl-T file search
+brew "jq"
+brew "neovim"
+brew "ripgrep"                  # fast search; replaces ack and ag here
+brew "starship"                 # prompt; shows the hostname over SSH
+brew "tmux"                     # sessions that survive a dropped connection
+brew "zoxide"                   # z <part of a folder name>
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"

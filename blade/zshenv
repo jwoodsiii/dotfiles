@@ -1,0 +1,6 @@
+# Hooked from ~/.zshenv, which zsh reads for every command, including
+# `ssh m1-blade 'tmux ls'`. That kind of ssh command never reads .zshrc, so
+# without this Homebrew's tools are "command not found" there.
+# (N) drops a folder that doesn't exist; -U removes duplicates.
+typeset -U path fpath
+path=(~/.local/bin(N) {/opt/homebrew,/home/linuxbrew/.linuxbrew}/{bin,sbin}(N) $path)
