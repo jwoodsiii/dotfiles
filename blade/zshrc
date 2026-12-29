@@ -31,6 +31,8 @@ autoload -Uz compinit && compinit -u
 source ~/dotfiles/blade/aliases.zsh
 # Does nothing until this machine has a docker command.
 (( $+commands[docker] )) && source ~/dotfiles/.docker.aliases
+# Starting and stopping VMs is for the Mac that hosts them, not the VMs.
+[[ $OSTYPE == darwin* ]] && source ~/dotfiles/.vm.aliases
 
 # --- Tools (each skipped if not installed) -------------------------------
 (( $+commands[starship] )) && eval "$(starship init zsh)"

@@ -1,0 +1,48 @@
+# Shortcuts for the Lima VMs on m1-blade. They work on the Air and on the mini.
+#
+#   avm                 start agent-vm if needed, then join its "main" tmux session (Air only)
+#   vms                 list the VMs and whether they're running
+#   vmstart [vm]        start a VM (default: agent-vm)
+#   vmstop [vm]         stop a VM (default: agent-vm)
+#   avmcheck            check that agent-vm is still cut off from the mini and the home network (Air only)
+#   avmapt <package>…   install system packages in agent-vm; its own user has no sudo
+
+# Run a command on the mini: directly when already there, over SSH otherwise.
+# (q) quotes each word, so the mini's shell gets exactly what was typed here.
+_on_mini() {
+  if [[ $HOST == m1-blade* ]]; then "$@"; else ssh m1admin@m1-blade "${(j: :)${(q)@}}"; fi
+}
+
+# Full path, because an SSH command doesn't always have Homebrew on its PATH.
+_mini_lima() { _on_mini /opt/homebrew/bin/limactl "$@" }
+
+# agent-vm's SSH entry is only in the Air's ~/.ssh/config.
+_from_air() {
+  [[ $HOST != m1-blade* ]] && return
+  echo "Run this from the Air." >&2
+  return 1
+}
+
+vms() { _mini_lima list }
+vmstart() { _mini_lima start "${1:-agent-vm}" }
+vmstop() { _mini_lima stop "${1:-agent-vm}" }
+
+avm() { _from_air && vmstart agent-vm && ssh -t agent-vm tmux new-session -A -s main }
+
+avmcheck() {
+  _from_air || return
+  local mini_ip
+  # The interface in use, so this works on Wi-Fi and on Ethernet.
+  mini_ip=$(ssh m1admin@m1-blade 'ipconfig getifaddr "$(route -n get default | awk "/interface:/ {print \$2}")"')
+  if [[ -z $mini_ip ]]; then
+    echo "Couldn't get the mini's address, so nothing was checked." >&2
+    return 1
+  fi
+  ssh agent-vm check-isolation "$mini_ip"
+}
+
+avmapt() {
+  (( $# )) || { echo "Usage: avmapt <package>…" >&2; return 1 }
+  _mini_lima shell --workdir / agent-vm sudo apt-get update &&
+    _mini_lima shell --workdir / agent-vm sudo apt-get install -y "$@"
+}
