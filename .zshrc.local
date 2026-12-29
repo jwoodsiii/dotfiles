@@ -23,6 +23,7 @@ setopt AUTO_CD
 source ~/dotfiles/.aliases
 source ~/dotfiles/.functions
 source ~/dotfiles/.docker.aliases
+source ~/dotfiles/.vm.aliases
 source ~/dotfiles/.amp.aliases
 
 # Work-specific config (not tracked in public dotfiles)

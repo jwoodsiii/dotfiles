@@ -23,6 +23,7 @@ To undo it, delete the `source ~/dotfiles/blade/...` line from `~/.zshrc` and `~
 - Ctrl-Space controls tmux on the Air, Ctrl-B controls tmux on the blade. After the prefix, the shortcuts are the same, except that D leaves the session on a blade. To clear the screen, use Ctrl-B then Ctrl-K.
 - Shortcuts without a prefix (the Cmd and Alt keys, Ctrl-X, Ctrl-Shift-arrows) go to the Air's tmux if you connect from inside it. From a plain Ghostty tab they reach the blade.
 - After `bladesync`, press Ctrl-B then Shift-R to load tmux changes into a running session.
+- `vms`, `vmstart` and `vmstop` manage the VMs, from the Air or the mini. From the Air, `avm` starts `agent-vm` if needed and opens it. The full list is in `.vm.aliases`.
 - `something | c` copies to the clipboard of the Mac you're sitting at.
 - If you run tmux on the Air too, add `set -s set-clipboard on` to `config/tmux/base.conf`, or it blocks that copy (and yanks from tmux and Neovim on the blade).
 
